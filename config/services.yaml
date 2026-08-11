@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../vendor/symfony/dependency-injection/Loader/schema/services.schema.json
+
+# This file is the entry point to configure your own services.
+# Files in the packages/ subdirectory configure your dependencies.
+# See also https://symfony.com/doc/current/service_container/import.html
+
+# Put parameters here that don't need to change on each machine where the app is deployed
+# https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
+parameters:
+
+services:
+    # default configuration for services in *this* file
+    _defaults:
+        autowire: true      # Automatically injects dependencies in your services.
+        autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+        bind:
+            # 1C Client
+            string $oneCBaseUrl: '%env(ONEC_BASE_URL)%'
+            string $oneCUsername: '%env(ONEC_USERNAME)%'
+            string $oneCPassword: '%env(ONEC_PASSWORD)%'
+
+
+    # makes classes in src/ available to be used as services
+    # this creates a service per class whose id is the fully-qualified class name
+    App\:
+        resource: '../src/'
+
+    # add more service definitions when explicit configuration is needed
+    # please note that last definitions always *replace* previous ones
+
+    App\Sbis\Client\SbisClient:
+        class: App\Sbis\Client\SbisClient
+        arguments:
+            $clientId: '%env(SBIS_CLIENT_ID)%'
+            $clientSecret: '%env(SBIS_CLIENT_SECRET)%'
+            $appClientId: '%env(SBIS_APP_ID)%'
+            $appSecret: '%env(SBIS_APP_SECRET)%'
+
+    App\OneC\Client\OneCClient:
+        class: App\OneC\Client\OneCClient
+        arguments:
+            $baseUri: '%env(ONEC_BASE_URL)%'
+            $username: '%env(ONEC_USERNAME)%'
+            $password: '%env(ONEC_PASSWORD)%'
